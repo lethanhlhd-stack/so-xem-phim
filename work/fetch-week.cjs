@@ -1,0 +1,3 @@
+const fs=require('fs');
+const days=['thu-2','thu-3','thu-4','thu-5','thu-6','thu-7','chu-nhat'];
+(async()=>{for(const day of days){const response=await fetch('https://yanhh3d.ee/wp-admin/admin-ajax.php',{method:'POST',headers:{'X-Requested-With':'XMLHttpRequest','Origin':'https://yanhh3d.ee','Referer':'https://yanhh3d.ee/'},body:new URLSearchParams({action:'yan_ajax_schedule',day})});const raw=await response.text();const data=JSON.parse(raw); const html=data.html; if(typeof html!=='string') throw Error(raw.slice(0,100)); fs.writeFileSync('work/yan-'+day+'.html',html); console.log(day,response.status,(html.match(/class="film-name"/g)||[]).length,(html.match(/film-poster-img/g)||[]).length);}})().catch(e=>{console.error(e.message);process.exitCode=1;});

@@ -1,0 +1,26 @@
+{
+  "manifest_version": 3,
+  "name": "Sổ xem phim",
+  "version": "1.1",
+  "permissions": [
+    "storage",
+    "alarms"
+  ],
+  "host_permissions": [
+    "http://127.0.0.1:47362/*"
+  ],
+  "background": {
+    "service_worker": "bridge.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://yanhh3d.ee/*",
+        "https://www.yanhh3d.ee/*"
+      ],
+      "js": [
+        "watch.js"
+      ]
+    }
+  ]
+}
